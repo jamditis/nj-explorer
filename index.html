@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NJ explorer: New Jersey towns in 3D</title>
+<meta name="description" content="Look around open 3D models of New Jersey cities and towns, built from free public data. Newark is the first.">
+<link rel="canonical" href="https://jamditis.github.io/nj-explorer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NJ explorer: New Jersey towns in 3D">
+<meta property="og:description" content="Open 3D models of New Jersey cities and towns, built from free public data. Newark is the first.">
+<meta property="og:url" content="https://jamditis.github.io/nj-explorer/">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="3D view of the town. Drag to look around, scroll or pinch to zoom, arrow keys to move."></canvas>
+<header>
+  <h1>NJ explorer</h1>
+  <p id="place"></p>
+  <nav id="views" aria-label="Views"></nav>
+</header>
+<p id="status" role="status">Loading</p>
+<footer>Work in progress. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ground and heights from USGS. <a href="https://github.com/jamditis/nj-explorer">Source</a></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

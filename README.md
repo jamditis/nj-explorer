@@ -2,12 +2,15 @@
 
 Open 3D models of New Jersey cities and towns, built from free public data. Newark is the first.
 
+**See it:** https://jamditis.github.io/nj-explorer/
+
 ## What is here
 
 | Folder | What it holds |
 |---|---|
 | `models/newark/newark.glb` | Downtown Newark as one file for a browser: Broad Street Station, Broad Street down to Military Park, the blocks round both, and the city to 1.8 km as plain bodies |
 | `tools/town/newark/` | What Newark is built from: plan, known buildings with their sources, the station |
+| `index.html`, `app.js`, `viewer/places.json` | The site: a list of towns and their views |
 | `tools/town/`, `tools/kit/` | The kit that builds a town from public data. A new town is a new folder beside `newark/` |
 
 The Blender file of the city (`newark.blend`) is not in git. Each version goes up as an asset of a release, named `newark-YYYYMMDD`.

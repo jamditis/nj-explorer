@@ -1,0 +1,18 @@
+name: Something looks wrong
+description: A building, street or view that does not match the real place
+labels: [bug]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Town and place
+      placeholder: Newark, Broad Street at Military Park
+    validations:
+      required: true
+  - type: textarea
+    id: fault
+    attributes:
+      label: What is wrong, and what is really there
+      description: A screenshot of the viewer helps.
+    validations:
+      required: true

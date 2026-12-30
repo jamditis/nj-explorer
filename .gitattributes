@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+*.glb binary
+# geometry packs (models/main/geo/, share_geo.mjs) and far_trees.bin: never let text=auto touch a CR LF in them
+*.bin binary
+*.gltf -text
+*.webp binary
+*.png binary
+*.jpg binary
+*.ktx2 binary
+*.blend binary
+*.svg text
+
+# Keep vendored three.js out of language stats and diffs.
+vendor/** linguist-vendored
+# The session archive is generated history, collapse it in PR diffs.
+blender/montclair-state/scripts/** linguist-generated
+models/** linguist-generated
+*.pb binary

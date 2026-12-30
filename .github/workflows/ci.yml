@@ -1,0 +1,34 @@
+name: ci
+# Required checks on main: test, repo-guard.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  repo-guard:
+    name: repo-guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - name: Block .blend files, reference photos, imagery, rasters, oversize files
+        run: python3 tools/ci/repo_guard.py
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: pip install numpy shapely ruff
+      - run: ruff check .
+      - run: python -m unittest discover -s tests/py
+      - name: Viewer syntax
+        run: node --check --input-type=module < app.js
