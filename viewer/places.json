@@ -7,7 +7,7 @@
   "views": [
    {"name": "From the air", "from": [330, 330, 520], "at": [0, 15, -120]},
    {"name": "Broad Street Station", "from": [-20, 48, -480], "at": [-95, 22, -625]},
-   {"name": "On the street", "from": [0, 14, 330], "at": [0, 22, 120]}
+   {"name": "On the street", "from": [38, 13.2, 292], "at": [72, 18, 212]}
   ]
  }
 ]

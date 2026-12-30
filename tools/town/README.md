@@ -90,11 +90,10 @@ names its source in `src`, and `"unverified": ["trim", "door"]` names those of i
 ## One square
 
 ```sh
-node tools/viewer-test/preview.mjs /tmp/sq/0_-3.poses.json /tmp/sq/pictures /tmp/sq/0_-3.glb
 ```
 
-The first prints the buildings with their sides and builds the square (5 s), the second draws each from the street, its photograph
-beside it. Work on a square goes into its own look file and modules only. The models are built from all of them in one step (below),
+This prints the buildings with their sides and builds the square (5 s).
+Work on a square goes into its own look file and modules only. The models are built from all of them in one step (below),
 so two squares never change the same file.
 
 ## Build
