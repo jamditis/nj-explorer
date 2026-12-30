@@ -1,6 +1,6 @@
 # NJ explorer
 
-Open 3D models of New Jersey cities and towns, built from free public data. Newark is the first.
+Explore open 3D models of New Jersey cities and towns. We build them from free public data. Newark is the first.
 
 **See it:** https://jamditis.github.io/nj-explorer/
 
