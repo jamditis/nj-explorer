@@ -350,7 +350,7 @@ def build(m, p, rail_z):
 
 
 def place(p, rail_z):
-    """What the viewer needs to know of the place (written by town_pack.mjs), in its metres (x east, y up,
+    """What the viewer needs to know of the place, in its metres (x east, y up,
     z south): the rails of the train at the platform from the east end to the west, how far along
     them its middle stands, where a visitor stands and looks, and the box to move in."""
 
