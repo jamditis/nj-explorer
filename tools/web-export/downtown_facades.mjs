@@ -18,6 +18,14 @@ const laterPatch=process.env.NEWARK_PATCH_READ_ALL==='1';
 
 function category(name,material=''){
  if(name.startsWith(PREFIX))return null;
+ if(laterPatch && PREFIX==='NW_IronboundBroadNorth_'){
+  if(/^NW_(WestNortheast_|WestOrange_|PennSouth_|PennDoorsGateway_)/.test(name))return 'mixed';
+  if(name.startsWith('NW_DowntownFacade_'))return 'building';
+  if(/^NW_(wall|roof|trim|window|sign_letters)/.test(name))return 'building';
+  if(/^NW_BroadStreet_.*south_building_/.test(name))return 'south';
+  if(/^NW_BroadStreet_(road|walk)/.test(name))return 'ground';
+  if(/^NW_(far_town|far_road|far_green|SW_asphalt|sidewalk|kerb|yard_worn|city_lawn|track_ballast|rail_steel|rail_tie)/.test(name))return 'ground';
+ }
  if(laterPatch){
   if(PREFIX==='NW_WestNortheast_'){
    if(name.startsWith('NW_WestOrange_'))return 'ground';

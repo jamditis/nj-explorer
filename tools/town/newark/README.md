@@ -127,3 +127,15 @@ orthophotos; the aerial images are not included.
 UNVERIFIED: residential setbacks, building uses other than those recorded in OpenStreetMap,
 estimated building heights, facade designs, finishes, roof details, road and sidewalk widths,
 yards, riverbank details, construction-site equipment, and the exact positions of trees.
+
+## Ironbound, northern Broad Street and Colonnade Place
+
+After the western and northeastern replacement, the same command applies
+ironbound_broad_north.json.gz with apply_ironbound_broad_north.py. It adds Colonnade Place,
+the Ironbound south and east of Penn Station, and northern Broad Street. It also updates
+parking-lot landscaping, the Essex parking-lot frontage, the fenced site beside the railway,
+and varied facades on selected existing buildings. No new area is added in Harrison.
+Placement follows OpenStreetMap, with terrain guided by USGS 3DEP and New Jersey 2020
+orthophotos; the aerial images are not included.
+UNVERIFIED: estimated building heights, facade designs, finishes, roof details, railway
+structure, road and sidewalk widths, yards, and the exact positions of trees and shrubs.
