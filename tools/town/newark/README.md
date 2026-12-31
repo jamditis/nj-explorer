@@ -27,3 +27,21 @@ The kit that builds it, and the steps, are in [`tools/town/`](../README.md).
 ## Checks
 
 `python3 -m unittest tests/py/test_newark.py` holds the pure parts.
+
+## Broad Street from the Blender model
+
+`broad_street.json` holds the rebuilt Broad Street roadway, sidewalks, curb ramps, crosswalks,
+lane markings and planted median between Market Street and the north side of Bank/Clinton Streets.
+It contains modeled geometry only. Colours, sidewalk joints and some lane markings are UNVERIFIED.
+The seven existing viewer lamps and signals moved out of the widened roadway have UNVERIFIED
+new positions.
+
+After building and packing Newark from the town kit, apply this street replacement to restore it:
+
+```sh
+python3 tools/town/newark/apply_broad_street.py models/newark/newark.glb /tmp/newark-broad.glb
+cp /tmp/newark-broad.glb models/newark/newark.glb
+```
+
+Then set `bytes` for Newark in `viewer/places.json` to the size of the new file.
+The script keeps Broad Street Station and the buildings and surrounding city from the town kit.
