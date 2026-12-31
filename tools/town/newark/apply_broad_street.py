@@ -440,7 +440,7 @@ def trim_penn_station(parts, patch, changed):
                             result = []
                             for along, height in coords:
                                 result.append(np.linalg.lstsq(
-                                    np.vstack([planar.T, np.ones(3)]).T,
+                                    np.vstack([planar.T, np.ones(3)]),
                                     np.array([along, height, 1.0]),
                                     rcond=None,
                                 )[0] @ tr)
