@@ -151,16 +151,25 @@ if (mode === 'read') {
   other.set('SW_asphalt_painted_newark',road);
 
   const extra={
-    sidewalk_joint_UNVERIFIED:{color:'#807c73',cat:'concrete'},
+    sidewalk_joint_UNVERIFIED:{color:patch.materials.Sidewalk_joint_UNVERIFIED?.color||'#625e55',cat:'concrete'},
     median_brick_UNVERIFIED:{color:'#754b3e',cat:'brick'},
+    prudential_window_glass_UNVERIFIED:{color:'#3b474b',cat:'glass'},
+    prudential_window_frame_UNVERIFIED:{color:'#555550',cat:'metal'},
+    prudential_window_stone_UNVERIFIED:{color:'#cfccc2',cat:'concrete'},
   };
   for (const [name,faces] of other) {
     let mat=root.listMaterials().find(m=>m.getName()===name);
+    if(mat && name==='sidewalk_joint_UNVERIFIED'){
+      mat.setBaseColorFactor([...linear(extra[name].color),1]);
+    }
     if (!mat) {
       const e=extra[name];
       if (!e) throw new Error('Missing material '+name);
       mat=doc.createMaterial(name).setBaseColorFactor([...linear(e.color),1])
         .setRoughnessFactor(.9).setMetallicFactor(0).setExtras({cat:e.cat});
+    }
+    if(name==='prudential_window_glass_UNVERIFIED'){
+      mat.setRoughnessFactor(.25).setExtras({cat:'glass',glass:true});
     }
     const suffix=name==='sidewalk'||name==='kerb'?'walk':'surface';
     const label=name==='SW_asphalt_painted_newark'?'road':
