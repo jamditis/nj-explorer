@@ -3,7 +3,7 @@
     "id": "newark",
     "name": "Newark",
     "file": "models/newark/newark.glb",
-    "bytes": 15238556,
+    "bytes": 18142364,
     "views": [
       {
         "name": "From the air",
@@ -172,6 +172,32 @@
           363.92,
           0,
           804.38
+        ]
+      },
+      {
+        "name": "Two Gateway Center and Gateway Three garage",
+        "from": [
+          343.92,
+          145,
+          619.38
+        ],
+        "at": [
+          290.92,
+          25,
+          773.38
+        ]
+      },
+      {
+        "name": "Washington Street facades",
+        "from": [
+          -321.08,
+          85,
+          499.38
+        ],
+        "at": [
+          -251.08,
+          15,
+          394.38
         ]
       }
     ]
