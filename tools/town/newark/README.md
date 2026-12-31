@@ -67,3 +67,15 @@ and cuts the old plain Penn Station block away from the new station concourse an
 The viewer keeps its existing downtown buildings and earlier street patches.
 UNVERIFIED: facade finishes, window arrangements, Penn Station concourse shape, platform canopies,
 colours, some lane markings and crosswalks, tree positions and tree species.
+
+## Downtown facades and the complete Gateway buildings
+
+The same command finishes by applying downtown_facades.json.gz with
+apply_downtown_facades.py. This replaces 84 downtown buildings, chiefly along Washington Street,
+Broad Street and Market Street, with the facades from the Blender model. It adds Two Gateway Center
+and the Gateway Three Parking Garage on their full mapped outlines, skyways, planted beds outside
+those buildings, and eight buildings near Market Street and Mulberry Street.
+The Golden Dome Athletic Center on Washington Street has its gold dome.
+UNVERIFIED: facade finishes, window arrangements, storefronts, signs, awnings, skyways,
+colours, planted beds, tree positions and tree species.
+The Blender model's landscaped slopes at its southern edge are not included in the viewer.

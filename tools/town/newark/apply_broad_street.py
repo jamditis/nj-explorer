@@ -644,7 +644,28 @@ def main(source, target):
         print(f"{target}: {target.stat().st_size} bytes")
 
 
+def apply_all(source, target):
+    """Apply the street replacement, then the detailed downtown buildings."""
+    downtown = HERE / "downtown_facades.json.gz"
+    if not downtown.exists():
+        main(source, target)
+        return
+    target = Path(target).resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        middle = Path(tmp) / "streets.glb"
+        main(source, middle)
+        subprocess.run(
+            [
+                sys.executable,
+                str(HERE / "apply_downtown_facades.py"),
+                str(middle),
+                str(target),
+            ],
+            check=True,
+        )
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    apply_all(sys.argv[1], sys.argv[2])
