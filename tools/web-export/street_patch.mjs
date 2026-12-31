@@ -224,10 +224,11 @@ if (mode === 'read') {
     groups[t].push(...f);
    }
    const attrs=pr.listSemantics().map(name=>[name,pr.getAttribute(name)]);
+   const material=pr.getMaterial();
    let first=true;
    for(let t=0;t<tiles;t++){
     const ids=groups[t];if(!ids.length)continue;
-    const np=doc.createPrimitive().setMaterial(pr.getMaterial());
+    const np=doc.createPrimitive().setMaterial(material);
     for(const [name,at] of attrs){
      const size=at.getElementSize(),src=at.getArray();
      const dst=new src.constructor(ids.length*size);
@@ -299,6 +300,13 @@ if (mode === 'read') {
   }
 
   scene.setExtras({...scene.getExtras(),treeList:data.treeList});
+  for(const node of rewrite){
+   if(node.getName().startsWith('NW_BroadStreet_')){
+    for(const pr of node.getMesh().listPrimitives()){
+     if(!pr.getMaterial())throw new Error('Street mesh without material: '+node.getName());
+    }
+   }
+  }
   await doc.transform(prune({keepLeaves:true,keepExtras:true}));
   doc.createExtension(KHRMeshQuantization).setRequired(true);
   doc.createExtension(EXTMeshoptCompression).setRequired(true)

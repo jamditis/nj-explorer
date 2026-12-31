@@ -41,5 +41,13 @@ class BroadStreet(unittest.TestCase):
         self.assertGreater(checked, 8)
 
 
+    def test_every_street_section_has_a_material(self):
+        raw = (ROOT / "models/newark/newark.glb").read_bytes()
+        doc = json.loads(raw[20 : 20 + struct.unpack("<I", raw[12:16])[0]])
+        for node in doc["nodes"]:
+            if node.get("name", "").startswith("NW_BroadStreet_"):
+                for prim in doc["meshes"][node["mesh"]]["primitives"]:
+                    self.assertIn("material", prim, node["name"])
+
 if __name__ == "__main__":
     unittest.main()
