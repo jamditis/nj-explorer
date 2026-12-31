@@ -3,7 +3,7 @@
     "id": "newark",
     "name": "Newark",
     "file": "models/newark/newark.glb",
-    "bytes": 19782504,
+    "bytes": 21091276,
     "views": [
       {
         "name": "From the air",
@@ -224,6 +224,19 @@
           -56.08,
           8,
           834.38
+        ]
+      },
+      {
+        "name": "Orange Street west of Broad Street Station",
+        "from": [
+          -216.08,
+          230,
+          -265.62
+        ],
+        "at": [
+          -486.08,
+          18,
+          -615.62
         ]
       }
     ]

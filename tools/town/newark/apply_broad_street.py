@@ -692,6 +692,21 @@ def apply_all(source, target):
                 check=True,
             )
 
+        west = HERE / "west_orange_street.json.gz"
+        if west.exists():
+            west_source = Path(tmp) / "west.glb"
+            shutil.copyfile(target, west_source)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(HERE / "apply_west_orange_street.py"),
+                    str(west_source),
+                    str(target),
+                ],
+                check=True,
+            )
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
