@@ -7,6 +7,7 @@ Keeps the station, buildings and the rest of the city. Install tools/web-export 
 """
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -663,6 +664,19 @@ def apply_all(source, target):
             ],
             check=True,
         )
+        penn = HERE / "penn_station_south.json.gz"
+        if penn.exists():
+            downtown_result = Path(tmp) / "downtown.glb"
+            shutil.copyfile(target, downtown_result)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(HERE / "apply_penn_station_south.py"),
+                    str(downtown_result),
+                    str(target),
+                ],
+                check=True,
+            )
 
 
 if __name__ == "__main__":

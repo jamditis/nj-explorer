@@ -79,3 +79,15 @@ The Golden Dome Athletic Center on Washington Street has its gold dome.
 UNVERIFIED: facade finishes, window arrangements, storefronts, signs, awnings, skyways,
 colours, planted beds, tree positions and tree species.
 The Blender model's landscaped slopes at its southern edge are not included in the viewer.
+
+## Newark Penn Station, Edison Place and office lobbies
+
+After the downtown facades, the same command applies penn_station_south.json.gz with
+apply_penn_station_south.py. It replaces the Penn Station concourse and railway area with a limestone
+Art Deco concourse, level tracks and platforms. It adds streets and five buildings south of Market Street,
+including Indigo Residence, First Presbyterian Church and part of Prudential Center, lighter office
+lobbies at Gateway Center, and facades on further downtown buildings.
+The station's general appearance follows the Wikimedia Commons photograph
+"West facade of Newark Penn Station, December 2024.jpg"; the photograph is not included.
+UNVERIFIED: exact architectural details, facade finishes, colours, some platform and track arrangements,
+model-edge boundaries, tree positions and tree species.
