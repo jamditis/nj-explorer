@@ -31,7 +31,7 @@ The kit that builds it, and the steps, are in [`tools/town/`](../README.md).
 ## Broad Street from the Blender model
 
 `broad_street.json` holds the rebuilt Broad Street roadway, sidewalks, curb ramps, crosswalks,
-lane markings and planted median from the south end of the downtown tile north past New Street to Rector Street, including Market Street west to beyond Halsey Street.
+lane markings and planted median from the south end of the downtown tile north past Central Avenue toward Broad Street Station, including Market Street from west of Halsey Street to east of Broad Street.
 It contains modeled geometry only. Colours, sidewalk joints and some lane markings are UNVERIFIED.
 Existing viewer lamps and signals moved out of the widened roadway have UNVERIFIED
 new positions.
@@ -45,3 +45,6 @@ cp /tmp/newark-broad.glb models/newark/newark.glb
 
 Then set `bytes` for Newark in `viewer/places.json` to the size of the new file.
 The script keeps Broad Street Station and the buildings and surrounding city from the town kit.
+
+The same command adds the Prudential Plaza side windows from prudential_windows.json.
+Their exact arrangement is UNVERIFIED.

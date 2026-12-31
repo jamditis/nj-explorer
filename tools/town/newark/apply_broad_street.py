@@ -280,6 +280,24 @@ def main(source, target):
     region = shape(patch["region"])
     road = shape(patch["road"])
     shapely.prepare(region)
+    windows = json.loads((HERE / "prudential_windows.json").read_text())
+    for kind, faces in windows["groups"].items():
+        vertices = []
+        lookup = {}
+        triangles = []
+        for face in faces:
+            tri = []
+            for point in face:
+                key = tuple(point)
+                if key not in lookup:
+                    lookup[key] = len(vertices)
+                    vertices.append(list(point))
+                tri.append(lookup[key])
+            triangles.append(tri)
+        name = "prudential_window_" + kind + "_UNVERIFIED"
+        patch["materials"][name] = {"material": name}
+        patch["window_groups"] = patch.get("window_groups", {})
+        patch["window_groups"][name] = {"v": vertices, "f": triangles}
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -396,6 +414,7 @@ def main(source, target):
         trees["rows"] = [value for row in kept for value in row]
 
         write_path = tmp / "write.json"
+        patch["groups"].update(patch.pop("window_groups", {}))
         write_path.write_text(json.dumps({"changed": changed, "patch": patch, "treeList": trees}))
         subprocess.run(
             ["node", str(HELPER), "write", str(source), str(write_path), str(target)], check=True
