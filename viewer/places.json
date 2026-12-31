@@ -3,7 +3,7 @@
     "id": "newark",
     "name": "Newark",
     "file": "models/newark/newark.glb",
-    "bytes": 18142364,
+    "bytes": 19504140,
     "views": [
       {
         "name": "From the air",
@@ -198,6 +198,32 @@
           -251.08,
           15,
           394.38
+        ]
+      },
+      {
+        "name": "Newark Penn Station and the surrounding streets",
+        "from": [
+          533.92,
+          260,
+          894.38
+        ],
+        "at": [
+          493.92,
+          8,
+          831.38
+        ]
+      },
+      {
+        "name": "Edison Place south of Market Street",
+        "from": [
+          -31.08,
+          150,
+          734.38
+        ],
+        "at": [
+          -56.08,
+          8,
+          834.38
         ]
       }
     ]

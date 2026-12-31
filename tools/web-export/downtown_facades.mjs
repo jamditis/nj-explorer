@@ -13,10 +13,20 @@ const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
 });
 const doc=await io.read(input);
 const root=doc.getRoot(),scene=root.listScenes()[0];
-const PREFIX='NW_DowntownFacade_';
+const PREFIX=process.env.NEWARK_PATCH_PREFIX||'NW_DowntownFacade_';
+const laterPatch=process.env.NEWARK_PATCH_READ_ALL==='1';
 
-function category(name){
+function category(name,material=''){
  if(name.startsWith(PREFIX))return null;
+ if(laterPatch){
+  if(name.startsWith('NW_DowntownFacade_'))return 'building';
+  if(/^NW_BroadStreet_surface_UNVERIFIED_south_building_/.test(name))return 'south';
+  if(['SW_asphalt_painted_newark','sidewalk','sidewalk_joint','kerb','yard_worn','far_road',
+      'far_town','city_lawn','far_green','track_ballast','rail_steel','rail_tie',
+      'median_brick_UNVERIFIED'].includes(material))return 'ground';
+  if(/^NW_(BroadStreet_(road|walk|surface)|bank_wall)/.test(name))return 'ground';
+ }
+
  if(/^NW_(wall|roof|trim__|trim_concrete|trim_metal|window|sign_letters)/.test(name))return 'building';
  if(/^NW_BroadStreet_.*south_building_/.test(name))return 'south';
  if(/^NW_BroadStreet_.*prudential_window_/.test(name))return 'building';
@@ -25,12 +35,12 @@ function category(name){
 }
 
 if(mode==='read'){
- const parts=[],chunks=[];let id=0,offset=0;
+ const parts=[],chunks=[],colors=[];let id=0,offset=0;
  for(const node of root.listNodes()){
   const mesh=node.getMesh();if(!mesh)continue;
   for(const pr of mesh.listPrimitives()){
    const current=id++;
-   const kind=category(node.getName());
+   const kind=category(node.getName(),pr.getMaterial()?.getName()||'');
    if(!kind)continue;
    const pos=pr.getAttribute('POSITION'),M=node.getWorldMatrix();
    const ind=pr.getIndices(),count=ind?ind.getCount():pos.getCount();
@@ -47,11 +57,23 @@ if(mode==='read'){
     out[i*3]=vertices[j*3];out[i*3+1]=vertices[j*3+1];out[i*3+2]=vertices[j*3+2];
    }
    chunks.push(Buffer.from(out.buffer));
+   if(laterPatch){
+    const col=pr.getAttribute('COLOR_0');
+    const cc=new Float32Array(count*3);
+    cc.fill(1);
+    if(col)for(let i=0;i<count;i++){
+     const j=ind?ind.getScalar(i):i;
+     const c=col.getElement(j,[]);
+     cc[i*3]=c[0];cc[i*3+1]=c[1];cc[i*3+2]=c[2];
+    }
+    colors.push(Buffer.from(cc.buffer));
+   }
    parts.push({id:current,name:node.getName(),kind,offset,count:count/3});
    offset+=count/3;
   }
  }
  writeFileSync(arg+'.bin',Buffer.concat(chunks));
+ if(laterPatch)writeFileSync(arg+'.colors',Buffer.concat(colors));
  writeFileSync(arg+'.json',JSON.stringify({parts,treeList:scene.getExtras().treeList||{kinds:[],rows:[]}}));
 }else if(mode==='write'){
  const data=JSON.parse(readFileSync(arg,'utf8'));
