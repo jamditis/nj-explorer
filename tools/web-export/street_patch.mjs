@@ -2,7 +2,8 @@
 //   node street_patch.mjs read IN.glb DATA.json
 //   node street_patch.mjs write IN.glb DATA.json OUT.glb
 import { NodeIO } from '@gltf-transform/core';
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { ALL_EXTENSIONS, EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { prune } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -124,38 +125,15 @@ if (mode === 'read') {
     }
   }
 
-  // The packer expects ordinary world-space coordinates. Convert unchanged quantized nodes too.
+  // Keep unchanged meshes and their original transforms exactly as stored.
+  const rewrite=new Set();
   id=0;
-  const changedIds=new Set(changes.keys());
   for(const node of root.listNodes()){
    const mesh=node.getMesh();
    if(!mesh||node.getName().startsWith('NW_BroadStreet_'))continue;
-   const primitives=mesh.listPrimitives();
-   const already=primitives.some(()=>false)||primitives.map(()=>id++).some(i=>changedIds.has(i));
-   if(already)continue;
-   const M=node.getWorldMatrix();
-   for(const pr of primitives){
-    const pos=pr.getAttribute('POSITION'),nor=pr.getAttribute('NORMAL');
-    const n=pos.getCount(),P=new Float32Array(n*3),N=new Float32Array(n*3);
-    for(let i=0;i<n;i++){
-     const [x,y,z]=pos.getElement(i,[]);
-     P.set([M[0]*x+M[4]*y+M[8]*z+M[12],
-            M[1]*x+M[5]*y+M[9]*z+M[13],
-            M[2]*x+M[6]*y+M[10]*z+M[14]],i*3);
-     if(nor){
-      const [a,b,c]=nor.getElement(i,[]);
-      const q=[M[0]*a+M[4]*b+M[8]*c,M[1]*a+M[5]*b+M[9]*c,M[2]*a+M[6]*b+M[10]*c];
-      const l=Math.hypot(...q)||1;
-      N.set(q.map(v=>v/l),i*3);
-     }
-    }
-    pr.setAttribute('POSITION',accessor(P,'VEC3'));
-    if(nor)pr.setAttribute('NORMAL',accessor(N,'VEC3'));
+   for(const pr of mesh.listPrimitives()){
+    if(changes.has(id++))rewrite.add(node);
    }
-   node.setTranslation([0,0,0]).setRotation([0,0,0,1]).setScale([1,1,1]);
-  }
-  for(const ext of root.listExtensionsUsed()){
-   if(['KHR_mesh_quantization','EXT_meshopt_compression'].includes(ext.extensionName))ext.dispose();
   }
 
   const patch=data.patch;
@@ -192,8 +170,96 @@ if (mode === 'read') {
     const mesh=doc.createMesh('NW_BroadStreet_'+label+'_UNVERIFIED_'+name).addPrimitive(pr);
     scene.addChild(doc.createNode(mesh.getName()).setMesh(mesh));
   }
+  for(const node of root.listNodes()){
+   if(node.getName().startsWith('NW_BroadStreet_')||rewrite.has(node)){
+    rewrite.add(node);
+    continue;
+   }
+   const pos=node.getMesh()?.listPrimitives()[0]?.getAttribute('POSITION');
+   if(pos && pos.getComponentType()===5126){
+    // A raw town-kit build has not been packed yet.
+    const M=node.getWorldMatrix();
+    for(const pr of node.getMesh().listPrimitives()){
+     const p=pr.getAttribute('POSITION'),nr=pr.getAttribute('NORMAL');
+     const P=new Float32Array(p.getCount()*3);
+     const N=nr?new Float32Array(nr.getCount()*3):null;
+     for(let i=0;i<p.getCount();i++){
+      const [x,y,z]=p.getElement(i,[]);
+      P.set([M[0]*x+M[4]*y+M[8]*z+M[12],
+             M[1]*x+M[5]*y+M[9]*z+M[13],
+             M[2]*x+M[6]*y+M[10]*z+M[14]],i*3);
+      if(nr){
+       const [a,b,c]=nr.getElement(i,[]);
+       const q=[M[0]*a+M[4]*b+M[8]*c,M[1]*a+M[5]*b+M[9]*c,M[2]*a+M[6]*b+M[10]*c];
+       const l=Math.hypot(...q)||1;
+       N.set(q.map(v=>v/l),i*3);
+      }
+     }
+     pr.setAttribute('POSITION',accessor(P,'VEC3'));
+     if(nr)pr.setAttribute('NORMAL',accessor(N,'VEC3'));
+    }
+    node.setTranslation([0,0,0]).setRotation([0,0,0,1]).setScale([1,1,1]);
+    rewrite.add(node);
+   }
+  }
+
+  // Give each rewritten mesh its own 16-bit grid, keeping the narrow joints and paint of the street.
+  for(const node of rewrite){
+   for(const pr of node.getMesh().listPrimitives()){
+    const pos=pr.getAttribute('POSITION');
+    const P=pos.getArray();
+    const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+    for(let i=0;i<P.length;i++){
+     const j=i%3;min[j]=Math.min(min[j],P[i]);max[j]=Math.max(max[j],P[i]);
+    }
+    if(!P.length)continue;
+    const center=min.map((v,j)=>(v+max[j])/2);
+    const half=Math.max(...min.map((v,j)=>(max[j]-v)/2),.001);
+    const scale=[half,half,half];
+    const Q=new Int16Array(P.length);
+    for(let i=0;i<P.length;i++){
+     const j=i%3;Q[i]=Math.round((P[i]-center[j])/scale[j]*32767);
+    }
+    pr.setAttribute('POSITION',accessor(Q,'VEC3').setNormalized(true));
+    const nr=pr.getAttribute('NORMAL');
+    if(nr){
+     const N=nr.getArray(),NN=new Int8Array(N.length);
+     for(let i=0;i<N.length;i++)NN[i]=Math.round(Math.max(-1,Math.min(1,N[i]))*127);
+     pr.setAttribute('NORMAL',accessor(NN,'VEC3').setNormalized(true));
+    }
+
+    // Share identical vertices after quantization.
+    const attrs=pr.listSemantics().map(n=>pr.getAttribute(n));
+    const count=pos.getCount();
+    const lookup=new Map(),remap=new Uint32Array(count),keep=[];
+    for(let i=0;i<count;i++){
+     let key='';
+     for(const at of attrs)key+=at.getElement(i,[]).join(',')+';';
+     let k=lookup.get(key);
+     if(k===undefined){k=keep.length;lookup.set(key,k);keep.push(i);}
+     remap[i]=k;
+    }
+    for(let j=0;j<attrs.length;j++){
+     const at=attrs[j],size=at.getElementSize(),src=at.getArray();
+     const dst=new src.constructor(keep.length*size);
+     for(let i=0;i<keep.length;i++){
+      for(let c=0;c<size;c++)dst[i*size+c]=src[keep[i]*size+c];
+     }
+     at.setArray(dst);
+    }
+    const ind=pr.getIndices();
+    const indices=keep.length<=65535?new Uint16Array(ind?ind.getCount():count):new Uint32Array(ind?ind.getCount():count);
+    for(let i=0;i<indices.length;i++)indices[i]=remap[ind?ind.getScalar(i):i];
+    pr.setIndices(accessor(indices,'SCALAR'));
+    node.setTranslation(center).setRotation([0,0,0,1]).setScale(scale);
+   }
+  }
+
   scene.setExtras({...scene.getExtras(),treeList:data.treeList});
-  // Drop unused extensions so the standard packer starts from an ordinary raw model.
+  await doc.transform(prune({keepLeaves:true,keepExtras:true}));
+  doc.createExtension(KHRMeshQuantization).setRequired(true);
+  doc.createExtension(EXTMeshoptCompression).setRequired(true)
+    .setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.FILTER});
   await io.write(output,doc);
 } else {
   throw new Error('Use read or write');

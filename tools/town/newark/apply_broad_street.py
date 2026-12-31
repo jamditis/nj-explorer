@@ -22,7 +22,6 @@ from shapely.ops import unary_union
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 HELPER = ROOT / "tools/web-export/street_patch.mjs"
-PACK = ROOT / "tools/web-export/town_pack.mjs"
 
 
 GROUND_MATERIALS = {
@@ -398,13 +397,10 @@ def main(source, target):
 
         write_path = tmp / "write.json"
         write_path.write_text(json.dumps({"changed": changed, "patch": patch, "treeList": trees}))
-        raw = tmp / "newark-raw.glb"
         subprocess.run(
-            ["node", str(HELPER), "write", str(source), str(write_path), str(raw)], check=True
+            ["node", str(HELPER), "write", str(source), str(write_path), str(target)], check=True
         )
-        facts = tmp / "facts.json"
-        subprocess.run(["node", str(PACK), str(raw), str(target), str(facts)], check=True)
-        print(facts.read_text())
+        print(f"{target}: {target.stat().st_size} bytes")
 
 
 if __name__ == "__main__":

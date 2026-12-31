@@ -31,9 +31,9 @@ The kit that builds it, and the steps, are in [`tools/town/`](../README.md).
 ## Broad Street from the Blender model
 
 `broad_street.json` holds the rebuilt Broad Street roadway, sidewalks, curb ramps, crosswalks,
-lane markings and planted median between Market Street and the north side of Bank/Clinton Streets.
+lane markings and planted median from Market Street north past Raymond Boulevard to Military Park.
 It contains modeled geometry only. Colours, sidewalk joints and some lane markings are UNVERIFIED.
-The seven existing viewer lamps and signals moved out of the widened roadway have UNVERIFIED
+Existing viewer lamps and signals moved out of the widened roadway have UNVERIFIED
 new positions.
 
 After building and packing Newark from the town kit, apply this street replacement to restore it:

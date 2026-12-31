@@ -22,6 +22,24 @@ class BroadStreet(unittest.TestCase):
         self.assertTrue(any(n.startswith("CLOCK_") for n in names))
         self.assertFalse(doc.get("images"))
 
+    def test_station_clocks_keep_their_own_precision(self):
+        path = ROOT / "models/newark/newark.glb"
+        raw = path.read_bytes()
+        doc = json.loads(raw[20 : 20 + struct.unpack("<I", raw[12:16])[0]])
+        checked = 0
+        for node in doc["nodes"]:
+            name = node.get("name", "")
+            if name.startswith("CLOCK_") or (
+                "walk_joint" in name and name.startswith("NW_BroadStreet_")
+            ):
+                # Each small or detailed mesh has a local grid finer than one centimetre.
+                self.assertLess(max(node.get("scale", [1, 1, 1])) / 32767, 0.01, name)
+                checked += 1
+                if name.startswith("CLOCK_"):
+                    prim = doc["meshes"][node["mesh"]]["primitives"][0]
+                    self.assertEqual(doc["accessors"][prim["indices"]]["count"], 6, name)
+        self.assertGreater(checked, 8)
+
 
 if __name__ == "__main__":
     unittest.main()
