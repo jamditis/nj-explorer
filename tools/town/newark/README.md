@@ -91,3 +91,14 @@ The station's general appearance follows the Wikimedia Commons photograph
 "West facade of Newark Penn Station, December 2024.jpg"; the photograph is not included.
 UNVERIFIED: exact architectural details, facade finishes, colours, some platform and track arrangements,
 model-edge boundaries, tree positions and tree species.
+
+## Newark Penn Station doors and Gateway Center planting
+
+After the Penn Station replacement, the same command applies penn_doors_gateway.json.gz with
+apply_penn_doors_gateway.py. It replaces the Penn Station entrance panels with dark bronze and glass doors
+with transoms, organizes the track-side wall into different bays, and adds a commuter train and railway
+parapets. It also adds trees, planters, benches, lamps and bollards around Gateway Center.
+The station's general appearance follows the Wikimedia Commons photograph
+"West facade of Newark Penn Station, December 2024.jpg"; the photograph is not included.
+UNVERIFIED: exact door and window arrangements, finishes, the train, railway parapets,
+and the designs and positions of street furniture and trees.

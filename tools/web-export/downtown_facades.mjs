@@ -19,6 +19,7 @@ const laterPatch=process.env.NEWARK_PATCH_READ_ALL==='1';
 function category(name,material=''){
  if(name.startsWith(PREFIX))return null;
  if(laterPatch){
+  if(PREFIX==='NW_PennDoorsGateway_'&&name.startsWith('NW_PennSouth_'))return 'station_detail';
   if(name.startsWith('NW_DowntownFacade_'))return 'building';
   if(/^NW_BroadStreet_surface_UNVERIFIED_south_building_/.test(name))return 'south';
   if(['SW_asphalt_painted_newark','sidewalk','sidewalk_joint','kerb','yard_worn','far_road',
