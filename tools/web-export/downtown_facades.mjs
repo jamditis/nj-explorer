@@ -19,6 +19,11 @@ const laterPatch=process.env.NEWARK_PATCH_READ_ALL==='1';
 function category(name,material=''){
  if(name.startsWith(PREFIX))return null;
  if(laterPatch){
+  if(PREFIX==='NW_WestNortheast_'){
+   if(name.startsWith('NW_WestOrange_'))return 'ground';
+   if(/freeway|bridge|viaduct|embank|ground|grass|gravel|path|parking|crosswalk|marking/i.test(name+' '+material)
+      && !/^NW_(wall|roof|trim|window)/.test(name))return 'ground';
+  }
   if(PREFIX==='NW_WestOrange_'){
    if(name.startsWith('NW_PennDoorsGateway_')||name.startsWith('NW_PennSouth_'))return 'previous_detail';
    if(/freeway|bridge|viaduct|embank|ground|grass|gravel|path|parking|crosswalk|marking/i.test(name+' '+material)

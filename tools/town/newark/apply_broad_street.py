@@ -705,6 +705,19 @@ def apply_all(source, target):
                 ],
                 check=True,
             )
+        later = HERE / "west_and_northeast.json.gz"
+        if later.exists():
+            later_source = Path(tmp) / "west_and_northeast.glb"
+            shutil.copyfile(target, later_source)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(HERE / "apply_west_and_northeast.py"),
+                    str(later_source),
+                    str(target),
+                ],
+                check=True,
+            )
 
 
 if __name__ == "__main__":

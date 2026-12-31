@@ -114,3 +114,16 @@ Placement follows OpenStreetMap, with heights and tree positions guided by USGS 
 and the New Jersey 2020 orthophotos; the aerial images are not included.
 UNVERIFIED: building uses other than those recorded in OpenStreetMap, facade designs,
 finishes, roof details, road widths, equipment, and the exact positions of trees.
+
+## Western Newark yards and the northeastern riverfront
+
+After the Orange Street replacement, the same command applies west_and_northeast.json.gz
+with apply_west_and_northeast.py. It extends the viewer farther west along Newark Street,
+Orange Street and Sussex Avenue, and replaces the western ground with narrower sidewalks,
+planting strips, yards and street trees. It also includes the railway, the Essex Freeway,
+and an extension across the Passaic River from northeastern Newark to Harrison.
+Placement follows OpenStreetMap, with terrain guided by USGS 3DEP and New Jersey 2020
+orthophotos; the aerial images are not included.
+UNVERIFIED: residential setbacks, building uses other than those recorded in OpenStreetMap,
+estimated building heights, facade designs, finishes, roof details, road and sidewalk widths,
+yards, riverbank details, construction-site equipment, and the exact positions of trees.
