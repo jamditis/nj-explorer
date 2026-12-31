@@ -203,6 +203,49 @@ if (mode === 'read') {
    }
   }
 
+  // Split the new street along its length into smaller grids, preserving slivers between joints.
+  for(const node of [...rewrite]){
+   if(!node.getName().startsWith('NW_BroadStreet_'))continue;
+   const mesh=node.getMesh();
+   const pr=mesh.listPrimitives()[0];
+   const pos=pr.getAttribute('POSITION').getArray();
+   const count=pos.length/3;
+   let lo=Infinity,hi=-Infinity;
+   for(let i=0;i<count;i++){lo=Math.min(lo,pos[i*3+2]);hi=Math.max(hi,pos[i*3+2]);}
+   const tiles=Math.max(1,Math.ceil((hi-lo)/60));
+   if(tiles===1)continue;
+   const groups=Array.from({length:tiles},()=>[]);
+   const ind=pr.getIndices();
+   const n=ind?ind.getCount():count;
+   for(let i=0;i<n;i+=3){
+    const f=[0,1,2].map(k=>ind?ind.getScalar(i+k):i+k);
+    const z=f.reduce((sum,k)=>sum+pos[k*3+2],0)/3;
+    const t=Math.min(tiles-1,Math.max(0,Math.floor((z-lo)/(hi-lo)*tiles)));
+    groups[t].push(...f);
+   }
+   const attrs=pr.listSemantics().map(name=>[name,pr.getAttribute(name)]);
+   let first=true;
+   for(let t=0;t<tiles;t++){
+    const ids=groups[t];if(!ids.length)continue;
+    const np=doc.createPrimitive().setMaterial(pr.getMaterial());
+    for(const [name,at] of attrs){
+     const size=at.getElementSize(),src=at.getArray();
+     const dst=new src.constructor(ids.length*size);
+     for(let i=0;i<ids.length;i++)for(let c=0;c<size;c++)dst[i*size+c]=src[ids[i]*size+c];
+     np.setAttribute(name,accessor(dst,at.getType()).setNormalized(at.getNormalized()));
+    }
+    np.setIndices(accessor(Uint32Array.from({length:ids.length},(_,i)=>i),'SCALAR'));
+    if(first){
+     mesh.removePrimitive(pr);pr.dispose();mesh.addPrimitive(np);first=false;
+    }else{
+     const label=node.getName()+'_part'+t;
+     const nm=doc.createMesh(label).addPrimitive(np);
+     const nn=doc.createNode(label).setMesh(nm);
+     scene.addChild(nn);rewrite.add(nn);
+    }
+   }
+  }
+
   // Give each rewritten mesh its own 16-bit grid, keeping the narrow joints and paint of the street.
   for(const node of rewrite){
    for(const pr of node.getMesh().listPrimitives()){

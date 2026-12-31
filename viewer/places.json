@@ -3,7 +3,7 @@
   "id": "newark",
   "name": "Newark",
   "file": "models/newark/newark.glb",
-  "bytes": 9788764,
+  "bytes": 9894700,
   "views": [
    {"name": "From the air", "from": [330, 330, 520], "at": [0, 15, -120]},
    {"name": "Broad Street Station", "from": [-20, 48, -480], "at": [-95, 22, -625]},
