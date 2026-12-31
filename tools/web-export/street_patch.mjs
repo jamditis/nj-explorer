@@ -27,7 +27,8 @@ if (mode === 'read') {
       const current = id++;
       const material = pr.getMaterial()?.getName() || '';
       const furniture=/^NW_(trim_metal_UNVERIFIED|lamp|signal)/.test(node.getName());
-      if ((!ground.has(material) && !furniture) || node.getName().startsWith('NW_BroadStreet_')) continue;
+      const distantBuilding=/^NW_(wall__|roof__|trim__|far_)/.test(node.getName());
+      if ((!ground.has(material) && !furniture && !distantBuilding) || node.getName().startsWith('NW_BroadStreet_')) continue;
       const pos = pr.getAttribute('POSITION');
       const col = pr.getAttribute('COLOR_0');
       const M = node.getWorldMatrix();
@@ -157,6 +158,11 @@ if (mode === 'read') {
     prudential_window_frame_UNVERIFIED:{color:'#555550',cat:'metal'},
     prudential_window_stone_UNVERIFIED:{color:'#cfccc2',cat:'concrete'},
   };
+  for (const style of Object.values(patch.materials)) {
+    if (style.material.startsWith('south_building_')) {
+      extra[style.material]={color:style.color,cat:style.cat||'concrete'};
+    }
+  }
   for (const [name,faces] of other) {
     let mat=root.listMaterials().find(m=>m.getName()===name);
     if(mat && name==='sidewalk_joint_UNVERIFIED'){
@@ -168,9 +174,14 @@ if (mode === 'read') {
       mat=doc.createMaterial(name).setBaseColorFactor([...linear(e.color),1])
         .setRoughnessFactor(.9).setMetallicFactor(0).setExtras({cat:e.cat});
     }
+    if(name.startsWith('south_building_') && extra[name]?.cat==='glass'){
+      mat.setRoughnessFactor(.25).setExtras({cat:'glass',glass:true});
+    }
     if(name==='prudential_window_glass_UNVERIFIED'){
       mat.setRoughnessFactor(.25).setExtras({cat:'glass',glass:true});
     }
+    // Blender renders both sides of the exported facade details, including inward-facing windows.
+    if(name.startsWith('south_building_'))mat.setDoubleSided(true);
     const suffix=name==='sidewalk'||name==='kerb'?'walk':'surface';
     const label=name==='SW_asphalt_painted_newark'?'road':
       name==='sidewalk_joint_UNVERIFIED'?'walk_joint':suffix;

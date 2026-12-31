@@ -57,3 +57,13 @@ parking lots, park paths and lawns from the Blender model.
 The viewer keeps its existing Broad Street Station, the station crossings, buildings, railway and freeway.
 UNVERIFIED: colours, sidewalk widths without mapped data, some lane markings and crosswalks,
 tree species, and the positions of existing poles moved onto the rebuilt sidewalks.
+
+## Remaining downtown blocks and Gateway Center
+
+The same command also rebuilds the remaining downtown ground outside earlier street patches
+and extends the streets south to Gateway Center and Newark Penn Station.
+It replaces five plain southern buildings with detailed buildings covering their full mapped outlines,
+and cuts the old plain Penn Station block away from the new station concourse and platforms.
+The viewer keeps its existing downtown buildings and earlier street patches.
+UNVERIFIED: facade finishes, window arrangements, Penn Station concourse shape, platform canopies,
+colours, some lane markings and crosswalks, tree positions and tree species.
