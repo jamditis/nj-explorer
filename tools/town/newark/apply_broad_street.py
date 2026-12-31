@@ -678,6 +678,19 @@ def apply_all(source, target):
                 check=True,
             )
 
+        doors = HERE / "penn_doors_gateway.json.gz"
+        if doors.exists():
+            penn_result = Path(tmp) / "penn.glb"
+            shutil.copyfile(target, penn_result)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(HERE / "apply_penn_doors_gateway.py"),
+                    str(penn_result),
+                    str(target),
+                ],
+                check=True,
+            )
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
