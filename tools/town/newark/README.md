@@ -48,3 +48,12 @@ The script keeps Broad Street Station and the buildings and surrounding city fro
 
 The same command adds the Prudential Plaza side windows from prudential_windows.json.
 Their exact arrangement is UNVERIFIED.
+
+## North Broad Street and Market Street at Mulberry Street
+
+The same exported street data continues north past Central Avenue toward Broad Street Station,
+and east along Market Street across Mulberry Street. It adds roads, curbs, sidewalks, crosswalks,
+parking lots, park paths and lawns from the Blender model.
+The viewer keeps its existing Broad Street Station, the station crossings, buildings, railway and freeway.
+UNVERIFIED: colours, sidewalk widths without mapped data, some lane markings and crosswalks,
+tree species, and the positions of existing poles moved onto the rebuilt sidewalks.
