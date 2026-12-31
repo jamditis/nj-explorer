@@ -3,7 +3,7 @@
     "id": "newark",
     "name": "Newark",
     "file": "models/newark/newark.glb",
-    "bytes": 21091276,
+    "bytes": 28729284,
     "views": [
       {
         "name": "From the air",
@@ -237,6 +237,32 @@
           -486.08,
           18,
           -615.62
+        ]
+      },
+      {
+        "name": "Western Newark yards and streets",
+        "from": [
+          -524.15,
+          569.32,
+          100.06
+        ],
+        "at": [
+          -656.08,
+          24,
+          -515.62
+        ]
+      },
+      {
+        "name": "Passaic River and Harrison waterfront",
+        "from": [
+          293.92,
+          330,
+          204.38
+        ],
+        "at": [
+          543.92,
+          3,
+          -115.62
         ]
       }
     ]
