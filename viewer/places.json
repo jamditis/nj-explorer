@@ -3,13 +3,15 @@
   "id": "newark",
   "name": "Newark",
   "file": "models/newark/newark.glb",
-  "bytes": 9894952,
+  "bytes": 11599684,
   "views": [
    {"name": "From the air", "from": [330, 330, 520], "at": [0, 15, -120]},
    {"name": "Broad Street Station", "from": [-20, 48, -480], "at": [-95, 22, -625]},
    {"name": "On the street", "from": [38, 13.2, 292], "at": [72, 18, 212]},
    {"name": "Broad and Market", "from": [-143.3, 105, 736.4], "at": [-129.4, 10, 700.4]},
-   {"name": "Broad Street median", "from": [-118.4, 11.7, 692.4], "at": [-106.8, 11, 649.4]}
+   {"name": "Broad Street median", "from": [-118.4, 11.7, 692.4], "at": [-106.8, 11, 649.4]},
+   {"name": "Market and Halsey", "from": [-228.7, 85, 719.4], "at": [-263.4, 10, 666.4]},
+   {"name": "Broad and New Street", "from": [81.3, 80, 284.4], "at": [63.3, 10, 219.4]}
   ]
  }
 ]

@@ -31,7 +31,7 @@ The kit that builds it, and the steps, are in [`tools/town/`](../README.md).
 ## Broad Street from the Blender model
 
 `broad_street.json` holds the rebuilt Broad Street roadway, sidewalks, curb ramps, crosswalks,
-lane markings and planted median from Market Street north past Raymond Boulevard to Military Park.
+lane markings and planted median from the south end of the downtown tile north past New Street to Rector Street, including Market Street west to beyond Halsey Street.
 It contains modeled geometry only. Colours, sidewalk joints and some lane markings are UNVERIFIED.
 Existing viewer lamps and signals moved out of the widened roadway have UNVERIFIED
 new positions.
