@@ -112,6 +112,8 @@ if(mode==='read'){
  let id=0;
  for(const node of [...root.listNodes()]){
   if(node.getName().startsWith(PREFIX)){
+   // Keep primitive numbering aligned with the read pass, which counts these primitives too.
+   id+=node.getMesh()?.listPrimitives().length||0;
    node.getMesh()?.dispose();node.dispose();continue;
   }
   const mesh=node.getMesh();if(!mesh)continue;
