@@ -102,3 +102,15 @@ The station's general appearance follows the Wikimedia Commons photograph
 "West facade of Newark Penn Station, December 2024.jpg"; the photograph is not included.
 UNVERIFIED: exact door and window arrangements, finishes, the train, railway parapets,
 and the designs and positions of street furniture and trees.
+
+## Orange Street west of Broad Street Station and downtown paving
+
+After the Penn Station doors and Gateway Center planting, the same command applies
+west_orange_street.json.gz with apply_west_orange_street.py. It extends Newark westward
+along Orange Street, Boyden Street and James Street, with streets, curbs, sidewalks,
+buildings, the railway, the Essex Freeway and trees. It also updates the Penn Station
+entrance plaza and Gateway Center paving and makes the Gateway Center tree grates flush.
+Placement follows OpenStreetMap, with heights and tree positions guided by USGS 3DEP LiDAR
+and the New Jersey 2020 orthophotos; the aerial images are not included.
+UNVERIFIED: building uses other than those recorded in OpenStreetMap, facade designs,
+finishes, roof details, road widths, equipment, and the exact positions of trees.
