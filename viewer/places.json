@@ -3,7 +3,7 @@
     "id": "newark",
     "name": "Newark",
     "file": "models/newark/newark.glb",
-    "bytes": 28729284,
+    "bytes": 33945300,
     "views": [
       {
         "name": "From the air",
@@ -263,6 +263,32 @@
           543.92,
           3,
           -115.62
+        ]
+      },
+      {
+        "name": "Ironbound south of Penn Station",
+        "from": [
+          778.92,
+          285,
+          1319.38
+        ],
+        "at": [
+          528.92,
+          5,
+          1024.38
+        ]
+      },
+      {
+        "name": "Northern Broad Street and Colonnade Place",
+        "from": [
+          -136.08,
+          230,
+          -1125.62
+        ],
+        "at": [
+          -296.08,
+          12,
+          -805.62
         ]
       }
     ]

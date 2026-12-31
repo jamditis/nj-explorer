@@ -718,6 +718,19 @@ def apply_all(source, target):
                 ],
                 check=True,
             )
+        later = HERE / "ironbound_broad_north.json.gz"
+        if later.exists():
+            later_source = Path(tmp) / "ironbound_broad_north.glb"
+            shutil.copyfile(target, later_source)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(HERE / "apply_ironbound_broad_north.py"),
+                    str(later_source),
+                    str(target),
+                ],
+                check=True,
+            )
 
 
 if __name__ == "__main__":
