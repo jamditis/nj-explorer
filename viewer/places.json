@@ -3,7 +3,7 @@
   "id": "newark",
   "name": "Newark",
   "file": "models/newark/newark.glb",
-  "bytes": 12820560,
+  "bytes": 13433652,
   "views": [
    {
     "name": "From the air",
@@ -133,6 +133,32 @@
      -132.08,
      75,
      560.38
+    ]
+   },
+   {
+    "name": "Broad Street north of Central",
+    "from": [
+     0.08,
+     150,
+     19.38
+    ],
+    "at": [
+     164.64,
+     12,
+     -70.62
+    ]
+   },
+   {
+    "name": "Market Street and Mulberry Street",
+    "from": [
+     58.92,
+     75,
+     839.38
+    ],
+    "at": [
+     95.92,
+     9,
+     782.38
     ]
    }
   ]
