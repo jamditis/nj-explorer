@@ -274,6 +274,219 @@ def relocate_furniture(parts, road, region, new):
     return changed
 
 
+def remove_south_buildings(parts, patch):
+    """Remove old distant buildings where the detailed southern buildings now stand."""
+    records = patch.get("replaced_south_buildings", [])
+    if not records:
+        return []
+    replaced = shape(records).buffer(1.0)
+    shapely.prepare(replaced)
+    pieces = []
+    for part in parts:
+        if not part["name"].startswith(("NW_wall__", "NW_roof__", "NW_trim__")):
+            continue
+        v = np.asarray(part["vertices"], dtype=float)
+        f = np.asarray(part["faces"], dtype=int)
+        if len(f):
+            pieces.append((part, v[f]))
+    if not pieces:
+        return []
+    tri = np.concatenate([t for _, t in pieces])
+    flat = np.stack([tri[:, :, 0], -tri[:, :, 2]], axis=2)
+    centers = flat.mean(axis=1)
+    # Limit connected-component work to the southern replacement area.
+    x0, y0, x1, y1 = replaced.bounds
+    local = (
+        (centers[:, 0] >= x0 - 30)
+        & (centers[:, 0] <= x1 + 30)
+        & (centers[:, 1] >= y0 - 30)
+        & (centers[:, 1] <= y1 + 30)
+    )
+    parent = {}
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    keys = {}
+    for i in np.flatnonzero(local):
+        ks = []
+        for point in tri[i, :, :3]:
+            k = tuple(np.round(point, 1))
+            parent.setdefault(k, k)
+            ks.append(k)
+        keys[int(i)] = ks[0]
+        a = find(ks[0])
+        for k in ks[1:]:
+            b = find(k)
+            if a != b:
+                parent[b] = a
+    components = {}
+    for i, k in keys.items():
+        components.setdefault(find(k), []).append(i)
+    inside = shapely.contains_xy(replaced, centers[:, 0], centers[:, 1])
+    remove = np.zeros(len(tri), dtype=bool)
+    count = 0
+    for ids in components.values():
+        if inside[ids].mean() >= 0.75:
+            remove[ids] = True
+            count += 1
+    # Adjacent old buildings can share vertices. Remove the individual faces that
+    # lie entirely within a replacement, keeping the neighboring building.
+    vertices_inside = shapely.contains_xy(replaced, flat[:, :, 0], flat[:, :, 1]).all(axis=1)
+    remove |= vertices_inside & local
+
+    changed = []
+    offset = 0
+    for part, t in pieces:
+        mask = remove[offset : offset + len(t)]
+        offset += len(t)
+        if mask.any():
+            changed.append({"id": part["id"], "faces": t[~mask].tolist()})
+            print("Southern buildings:", part["name"], len(t), "->", int((~mask).sum()), flush=True)
+    print("Removed old southern building pieces:", count, flush=True)
+    return changed
+
+
+def trim_penn_station(parts, patch, changed):
+    """Cut the old plain station block away from the rebuilt southern area."""
+    cfg = patch.get("penn_station_trim")
+    if not cfg:
+        return changed
+    from shapely.geometry import LineString
+
+    station = shape(cfg["station"]).buffer(0.5)
+    area = shape(cfg["area"])
+    shapely.prepare(station)
+    by_id = {c["id"]: c for c in changed}
+    found = False
+    wall_id = None
+    for part in parts:
+        name = part["name"]
+        if not name.startswith(("NW_wall__", "NW_roof__")):
+            continue
+        v = np.asarray(part["vertices"], dtype=float)
+        f = np.asarray(part["faces"], dtype=int)
+        if not len(f):
+            continue
+        t = v[f]
+        flat = np.stack([t[:, :, 0], -t[:, :, 2]], axis=2)
+        inside = shapely.contains_xy(station, flat[:, :, 0], flat[:, :, 1]).all(axis=1)
+        heights = (t[:, :, 1] >= cfg["bottom"] - 0.2) & (t[:, :, 1] <= cfg["top"] + 0.2)
+        selected = inside & heights.all(axis=1)
+        if name.startswith("NW_roof__"):
+            selected &= np.abs(t[:, :, 1] - cfg["top"]).max(axis=1) < 0.2
+        else:
+            selected &= (t[:, :, 1].max(axis=1) - t[:, :, 1].min(axis=1)) > 10
+        if not selected.any():
+            continue
+        current = by_id.get(part["id"], {}).get("faces")
+        current = t.tolist() if current is None else current
+
+        def key(face):
+            return tuple(round(float(x), 5) for point in face for x in point[:3])
+
+        remove = {key(face): int(i) for i, face in enumerate(t) if selected[i]}
+        out = []
+        for face in current:
+            k = key(face)
+            if k not in remove:
+                out.append(face)
+                continue
+            found = True
+            tr = np.asarray(face, dtype=float)
+            if name.startswith("NW_roof__"):
+                single = {"vertices": tr.tolist(), "faces": [[0, 1, 2]]}
+                cut_result = cut(single, area)
+                out.extend([face] if cut_result is None else cut_result)
+            else:
+                xy2 = np.stack([tr[:, 0], -tr[:, 2]], axis=1)
+                distances = [
+                    (np.linalg.norm(xy2[a] - xy2[b]), a, b)
+                    for a, b in [(0, 1), (1, 2), (2, 0)]
+                ]
+                length, a, b = max(distances)
+                if length < 1e-8:
+                    continue
+                origin = xy2[a]
+                direction = (xy2[b] - origin) / length
+                proj = (xy2 - origin) @ direction
+                low, high = float(proj.min()), float(proj.max())
+                segment = LineString([origin + low * direction, origin + high * direction])
+                rest = segment.difference(area)
+                pieces = list(getattr(rest, "geoms", [rest]))
+                # Split the triangle at each surviving interval boundary using 2D coordinates.
+                planar = np.stack([proj, tr[:, 1]], axis=1)
+                triangle = Polygon(planar)
+                if triangle.area < 1e-10:
+                    continue
+                for piece in pieces:
+                    if piece.geom_type != "LineString" or piece.length < 1e-7:
+                        continue
+                    ss = [(np.asarray(q) - origin) @ direction for q in piece.coords]
+                    from shapely.geometry import box
+
+                    clipped = triangle.intersection(
+                        box(min(ss), float(tr[:, 1].min()) - 1, max(ss), float(tr[:, 1].max()) + 1)
+                    )
+                    for pg in polygons(clipped):
+                        for sub in shapely.constrained_delaunay_triangles(pg).geoms:
+                            coords = list(sub.exterior.coords)[:3]
+                            ring = shapely.LinearRing(coords)
+                            if ring.is_ccw != shapely.LinearRing(planar).is_ccw:
+                                coords.reverse()
+                            result = []
+                            for along, height in coords:
+                                result.append(np.linalg.lstsq(
+                                    np.vstack([planar.T, np.ones(3)]),
+                                    np.array([along, height, 1.0]),
+                                    rcond=None,
+                                )[0] @ tr)
+                            out.append([q.tolist() for q in result])
+        if name.startswith("NW_wall__"):
+            wall_id = part["id"]
+        entry = {"id": part["id"], "faces": out}
+        if part["id"] in by_id:
+            by_id[part["id"]]["faces"] = out
+        else:
+            changed.append(entry)
+            by_id[part["id"]] = entry
+
+    if found and wall_id is not None:
+        original = shape(cfg["station"])
+        remaining = original.difference(area)
+        cuts = remaining.boundary.intersection(area.boundary.buffer(0.02))
+        wall = by_id[wall_id]["faces"]
+        sample = next((f[0] for f in wall if len(f[0]) > 3), None)
+        segments = [cuts] if cuts.geom_type == "LineString" else list(getattr(cuts, "geoms", []))
+        for seg in segments:
+            if seg.geom_type != "LineString":
+                continue
+            for a, b in zip(seg.coords, list(seg.coords)[1:], strict=False):
+                def vert(q, h):
+                    base = [float(q[0]), float(h), float(-q[1])]
+                    return base + list(sample[3:]) if sample is not None else base
+
+                quad = [
+                    vert(a, cfg["bottom"]),
+                    vert(b, cfg["bottom"]),
+                    vert(b, cfg["top"]),
+                    vert(a, cfg["top"]),
+                ]
+                wall.extend(
+                    [
+                        [quad[0], quad[1], quad[2]],
+                        [quad[0], quad[2], quad[3]],
+                        [quad[2], quad[1], quad[0]],
+                        [quad[3], quad[2], quad[0]],
+                    ]
+                )
+        print("Trimmed old Penn Station block", flush=True)
+    return changed
+
+
 def main(source, target):
     source, target = Path(source).resolve(), Path(target).resolve()
     patch = json.loads((HERE / "broad_street.json").read_text())
@@ -330,7 +543,7 @@ def main(source, target):
 
         changed = []
         for part in data["parts"]:
-            if part["material"] not in GROUND_MATERIALS:
+            if part["material"] not in GROUND_MATERIALS and part["material"] != "far_green":
                 continue
             result = cut(part, region)
             if result is not None:
@@ -352,8 +565,15 @@ def main(source, target):
 
             arr = np.array(samples)
             tree = cKDTree(arr[:, :2])
-            for g in patch["groups"].values():
-                for v in g["v"]:
+            for group_name, g in patch["groups"].items():
+                if group_name.startswith("South_building_"):
+                    continue
+                if not g["v"]:
+                    continue
+                gv = np.asarray(g["v"], dtype=float)
+                near = shapely.dwithin(boundary, shapely.points(gv[:, 0], -gv[:, 2]), 3.0)
+                for vi in np.flatnonzero(near):
+                    v = g["v"][int(vi)]
                     p = Point(xy(v))
                     d = boundary.distance(p)
                     if d >= 3:
@@ -369,6 +589,8 @@ def main(source, target):
                     v[1] = round(v[1] + corrections[key], 4)
 
         changed.extend(relocate_furniture(data["parts"], road, region, new))
+        changed.extend(remove_south_buildings(data["parts"], patch))
+        changed = trim_penn_station(data["parts"], patch, changed)
 
         trees = data["treeList"]
         rows = np.asarray(trees["rows"], dtype=float).reshape(-1, 15).tolist()

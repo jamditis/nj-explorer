@@ -1,166 +1,179 @@
 [
- {
-  "id": "newark",
-  "name": "Newark",
-  "file": "models/newark/newark.glb",
-  "bytes": 13433652,
-  "views": [
-   {
-    "name": "From the air",
-    "from": [
-     330,
-     330,
-     520
-    ],
-    "at": [
-     0,
-     15,
-     -120
+  {
+    "id": "newark",
+    "name": "Newark",
+    "file": "models/newark/newark.glb",
+    "bytes": 15238556,
+    "views": [
+      {
+        "name": "From the air",
+        "from": [
+          330,
+          330,
+          520
+        ],
+        "at": [
+          0,
+          15,
+          -120
+        ]
+      },
+      {
+        "name": "Broad Street Station",
+        "from": [
+          -20,
+          48,
+          -480
+        ],
+        "at": [
+          -95,
+          22,
+          -625
+        ]
+      },
+      {
+        "name": "On the street",
+        "from": [
+          38,
+          13.2,
+          292
+        ],
+        "at": [
+          72,
+          18,
+          212
+        ]
+      },
+      {
+        "name": "Broad and Market",
+        "from": [
+          -143.3,
+          105,
+          736.4
+        ],
+        "at": [
+          -129.4,
+          10,
+          700.4
+        ]
+      },
+      {
+        "name": "Broad Street median",
+        "from": [
+          -118.4,
+          11.7,
+          692.4
+        ],
+        "at": [
+          -106.8,
+          11,
+          649.4
+        ]
+      },
+      {
+        "name": "Market and Halsey",
+        "from": [
+          -228.7,
+          85,
+          719.4
+        ],
+        "at": [
+          -263.4,
+          10,
+          666.4
+        ]
+      },
+      {
+        "name": "Broad and New Street",
+        "from": [
+          81.3,
+          80,
+          284.4
+        ],
+        "at": [
+          63.3,
+          10,
+          219.4
+        ]
+      },
+      {
+        "name": "Broad and Central",
+        "from": [
+          26.68,
+          105,
+          119.38
+        ],
+        "at": [
+          129.32,
+          10,
+          47.38
+        ]
+      },
+      {
+        "name": "Market Street east",
+        "from": [
+          34,
+          75,
+          777.38
+        ],
+        "at": [
+          -22.24,
+          10,
+          749.38
+        ]
+      },
+      {
+        "name": "Prudential Plaza south",
+        "from": [
+          -221.08,
+          110,
+          609.38
+        ],
+        "at": [
+          -132.08,
+          75,
+          560.38
+        ]
+      },
+      {
+        "name": "Broad Street north of Central",
+        "from": [
+          0.08,
+          150,
+          19.38
+        ],
+        "at": [
+          164.64,
+          12,
+          -70.62
+        ]
+      },
+      {
+        "name": "Market Street and Mulberry Street",
+        "from": [
+          58.92,
+          75,
+          839.38
+        ],
+        "at": [
+          95.92,
+          9,
+          782.38
+        ]
+      },
+      {
+        "name": "Gateway Center and Newark Penn Station",
+        "from": [
+          293.92,
+          420,
+          1044.38
+        ],
+        "at": [
+          363.92,
+          0,
+          804.38
+        ]
+      }
     ]
-   },
-   {
-    "name": "Broad Street Station",
-    "from": [
-     -20,
-     48,
-     -480
-    ],
-    "at": [
-     -95,
-     22,
-     -625
-    ]
-   },
-   {
-    "name": "On the street",
-    "from": [
-     38,
-     13.2,
-     292
-    ],
-    "at": [
-     72,
-     18,
-     212
-    ]
-   },
-   {
-    "name": "Broad and Market",
-    "from": [
-     -143.3,
-     105,
-     736.4
-    ],
-    "at": [
-     -129.4,
-     10,
-     700.4
-    ]
-   },
-   {
-    "name": "Broad Street median",
-    "from": [
-     -118.4,
-     11.7,
-     692.4
-    ],
-    "at": [
-     -106.8,
-     11,
-     649.4
-    ]
-   },
-   {
-    "name": "Market and Halsey",
-    "from": [
-     -228.7,
-     85,
-     719.4
-    ],
-    "at": [
-     -263.4,
-     10,
-     666.4
-    ]
-   },
-   {
-    "name": "Broad and New Street",
-    "from": [
-     81.3,
-     80,
-     284.4
-    ],
-    "at": [
-     63.3,
-     10,
-     219.4
-    ]
-   },
-   {
-    "name": "Broad and Central",
-    "from": [
-     26.68,
-     105,
-     119.38
-    ],
-    "at": [
-     129.32,
-     10,
-     47.38
-    ]
-   },
-   {
-    "name": "Market Street east",
-    "from": [
-     34,
-     75,
-     777.38
-    ],
-    "at": [
-     -22.24,
-     10,
-     749.38
-    ]
-   },
-   {
-    "name": "Prudential Plaza south",
-    "from": [
-     -221.08,
-     110,
-     609.38
-    ],
-    "at": [
-     -132.08,
-     75,
-     560.38
-    ]
-   },
-   {
-    "name": "Broad Street north of Central",
-    "from": [
-     0.08,
-     150,
-     19.38
-    ],
-    "at": [
-     164.64,
-     12,
-     -70.62
-    ]
-   },
-   {
-    "name": "Market Street and Mulberry Street",
-    "from": [
-     58.92,
-     75,
-     839.38
-    ],
-    "at": [
-     95.92,
-     9,
-     782.38
-    ]
-   }
-  ]
- }
+  }
 ]
