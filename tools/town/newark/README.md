@@ -174,3 +174,13 @@ No new area is added in Harrison. Placement follows OpenStreetMap, with terrain 
 and New Jersey 2020 orthophotos; the aerial images are not included.
 UNVERIFIED: estimated building heights, facade designs, finishes, roof details, trains, railway
 details, parking layouts, road and sidewalk widths, yards, and the exact positions of trees and shrubs.
+
+## Roofs, yards and further January 1 neighborhood extensions
+
+After the continuous verges and parking changes, the same command applies roofs_yards_20270101.json.gz
+with apply_roofs_yards_20270101.py. It varies roofs, adds yards, shrubs and curbside parked cars,
+adds trains and railway details to the northern and western railway, and extends the Ironbound and
+the North Ward. No new area is added in Harrison. Placement follows OpenStreetMap, with terrain
+guided by USGS 3DEP and New Jersey 2020 orthophotos; the aerial images are not included.
+UNVERIFIED: estimated building heights, facade designs, finishes, roof details, trains, railway
+details, parked cars, road and sidewalk widths, yards, and the exact positions of trees and shrubs.

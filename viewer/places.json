@@ -3,7 +3,7 @@
     "id": "newark",
     "name": "Newark",
     "file": "models/newark/newark.glb",
-    "bytes": 51077544,
+    "bytes": 50177388,
     "views": [
       {
         "name": "From the air",
@@ -367,6 +367,32 @@
           -56.08,
           12,
           -1175.62
+        ]
+      },
+      {
+        "name": "Eastern and southern Ironbound around Monroe Street",
+        "from": [
+          1293.92,
+          330,
+          1714.38
+        ],
+        "at": [
+          893.92,
+          5,
+          1394.38
+        ]
+      },
+      {
+        "name": "Northern extension along Broad Street and the North Ward",
+        "from": [
+          223.92,
+          300,
+          -1545.62
+        ],
+        "at": [
+          -156.08,
+          17,
+          -1255.62
         ]
       }
     ]

@@ -774,6 +774,21 @@ def apply_all(source, target):
             )
 
 
+        roofs = HERE / "roofs_yards_20270101.json.gz"
+        if roofs.exists():
+            roofs_source = Path(tmp) / "roofs_yards_20270101.glb"
+            shutil.copyfile(target, roofs_source)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(HERE / "apply_roofs_yards_20270101.py"),
+                    str(roofs_source),
+                    str(target),
+                ],
+                check=True,
+            )
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
