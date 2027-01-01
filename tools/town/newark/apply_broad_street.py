@@ -759,6 +759,20 @@ def apply_all(source, target):
                 check=True,
             )
 
+        streets = HERE / "streets_parking_20270101.json.gz"
+        if streets.exists():
+            streets_source = Path(tmp) / "streets_parking_20270101.glb"
+            shutil.copyfile(target, streets_source)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(HERE / "apply_streets_parking_20270101.py"),
+                    str(streets_source),
+                    str(target),
+                ],
+                check=True,
+            )
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:

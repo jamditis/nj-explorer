@@ -163,3 +163,14 @@ New Jersey 2020 orthophotos; the aerial images are not included.
 UNVERIFIED: estimated building heights, facade designs, finishes, roof details, platform
 furniture, railway details, road and sidewalk widths, yards, and the exact positions of
 trees and shrubs.
+
+## Continuous verges, parking details and January 1 neighborhood extensions
+
+After the platform and street changes, the same command applies streets_parking_20270101.json.gz
+with apply_streets_parking_20270101.py. It adds continuous grass verges, removes white edge lines
+from residential streets, adds trains and railway details south of Penn Station, landscapes parking
+lots, varies building facades, and extends the Ironbound southward and the North Ward northward.
+No new area is added in Harrison. Placement follows OpenStreetMap, with terrain guided by USGS 3DEP
+and New Jersey 2020 orthophotos; the aerial images are not included.
+UNVERIFIED: estimated building heights, facade designs, finishes, roof details, trains, railway
+details, parking layouts, road and sidewalk widths, yards, and the exact positions of trees and shrubs.
