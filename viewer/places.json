@@ -3,7 +3,7 @@
     "id": "newark",
     "name": "Newark",
     "file": "models/newark/newark.glb",
-    "bytes": 33945300,
+    "bytes": 38883140,
     "views": [
       {
         "name": "From the air",
@@ -289,6 +289,32 @@
           -296.08,
           12,
           -805.62
+        ]
+      },
+      {
+        "name": "Tracks south of Penn Station",
+        "from": [
+          393.92,
+          65,
+          1009.38
+        ],
+        "at": [
+          448.92,
+          8,
+          959.38
+        ]
+      },
+      {
+        "name": "North Ward",
+        "from": [
+          -116.08,
+          300,
+          -1275.62
+        ],
+        "at": [
+          -196.08,
+          12,
+          -935.62
         ]
       }
     ]

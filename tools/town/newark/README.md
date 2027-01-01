@@ -139,3 +139,15 @@ Placement follows OpenStreetMap, with terrain guided by USGS 3DEP and New Jersey
 orthophotos; the aerial images are not included.
 UNVERIFIED: estimated building heights, facade designs, finishes, roof details, railway
 structure, road and sidewalk widths, yards, and the exact positions of trees and shrubs.
+
+## Penn Station railway, Ironbound and North Ward
+
+After the Ironbound, northern Broad Street and Colonnade Place replacement, the same command
+applies railway_northward.json.gz with apply_railway_northward.py. It adds separate rails,
+ties, ballast and raised platforms to the railway south of Penn Station, extends the Ironbound
+and North Ward, and corrects markings and curb gaps on northern Broad Street. No new area is
+added in Harrison. Placement follows OpenStreetMap, with terrain guided by USGS 3DEP and
+New Jersey 2020 orthophotos; the aerial images are not included.
+UNVERIFIED: estimated building heights, facade designs, finishes, roof details, railway
+details, platform dimensions, road and sidewalk widths, yards, and the exact positions of
+trees and shrubs.
