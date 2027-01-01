@@ -731,6 +731,19 @@ def apply_all(source, target):
                 ],
                 check=True,
             )
+        railway = HERE / "railway_northward.json.gz"
+        if railway.exists():
+            railway_source = Path(tmp) / "railway_northward.glb"
+            shutil.copyfile(target, railway_source)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(HERE / "apply_railway_northward.py"),
+                    str(railway_source),
+                    str(target),
+                ],
+                check=True,
+            )
 
 
 if __name__ == "__main__":
