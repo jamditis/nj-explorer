@@ -745,6 +745,20 @@ def apply_all(source, target):
                 check=True,
             )
 
+        platforms = HERE / "platforms_streets.json.gz"
+        if platforms.exists():
+            platforms_source = Path(tmp) / "platforms_streets.glb"
+            shutil.copyfile(target, platforms_source)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(HERE / "apply_platforms_streets.py"),
+                    str(platforms_source),
+                    str(target),
+                ],
+                check=True,
+            )
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
