@@ -3,7 +3,7 @@
     "id": "newark",
     "name": "Newark",
     "file": "models/newark/newark.glb",
-    "bytes": 38883140,
+    "bytes": 44047652,
     "views": [
       {
         "name": "From the air",
@@ -315,6 +315,32 @@
           -196.08,
           12,
           -935.62
+        ]
+      },
+      {
+        "name": "Ironbound buildings south of the railway",
+        "from": [
+          923.92,
+          310,
+          1474.38
+        ],
+        "at": [
+          613.92,
+          5,
+          1124.38
+        ]
+      },
+      {
+        "name": "Northern extension of the North Ward",
+        "from": [
+          -56.08,
+          310,
+          -1375.62
+        ],
+        "at": [
+          -146.08,
+          12,
+          -1015.62
         ]
       }
     ]

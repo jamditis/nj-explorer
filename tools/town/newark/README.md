@@ -151,3 +151,15 @@ New Jersey 2020 orthophotos; the aerial images are not included.
 UNVERIFIED: estimated building heights, facade designs, finishes, roof details, railway
 details, platform dimensions, road and sidewalk widths, yards, and the exact positions of
 trees and shrubs.
+
+## Platform details, narrower streets and further Ironbound and North Ward extensions
+
+After the Penn Station railway replacement, the same command applies platforms_streets.json.gz
+with apply_platforms_streets.py. It adds platform canopies, shelters, edge stripes, lights and
+benches, varies the ground between tracks, narrows residential streets and darkens the asphalt,
+and varies buildings and yards. It also extends the Ironbound and North Ward. No new area is
+added in Harrison. Placement follows OpenStreetMap, with terrain guided by USGS 3DEP and
+New Jersey 2020 orthophotos; the aerial images are not included.
+UNVERIFIED: estimated building heights, facade designs, finishes, roof details, platform
+furniture, railway details, road and sidewalk widths, yards, and the exact positions of
+trees and shrubs.
